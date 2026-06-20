@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember & Vine — Wood-fired plates, poured by hand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <nav class="nav" aria-label="Primary">
+    <a href="#top" class="nav__brand">
+      <span class="nav__mark" aria-hidden="true"></span>
+      Ember <em>&amp;</em> Vine
+    </a>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav__menu" id="navMenu">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#booking">Reserve a table</a></li>
+      <li><a href="#cart-section" class="nav__cart">
+        Order <span class="cart-pill" id="navCartCount">0</span>
+      </a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Introduction">
+    <div class="hero__embers" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hero__inner">
+      <p class="eyebrow">A neighborhood bistro, three rooms, one fire</p>
+      <h1 class="hero__title">Wood-fired plates,<br>poured by hand.</h1>
+      <p class="hero__sub">Pick your table off the floor, build your order before you arrive, and let the coals do the rest.</p>
+      <div class="hero__cta">
+        <a href="#booking" class="btn btn--primary">Reserve a table</a>
+        <a href="#menu" class="btn btn--ghost">See tonight's menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu" aria-label="Menu">
+    <div class="section-head">
+      <p class="eyebrow">Tonight's menu</p>
+      <h2>Built over oak and grapevine cuttings</h2>
+      <p class="section-lede">Everything below can be added to your pre-order. Quantities adjust before you check out.</p>
+    </div>
+
+    <div class="menu-controls">
+      <div class="chips" id="categoryChips" role="group" aria-label="Filter menu by category">
+        <button class="chip is-active" data-category="all" type="button">All</button>
+        <button class="chip" data-category="starters" type="button">Starters</button>
+        <button class="chip" data-category="mains" type="button">Wood-fired mains</button>
+        <button class="chip" data-category="vegetarian" type="button">Vegetarian</button>
+        <button class="chip" data-category="dessert" type="button">Dessert</button>
+        <button class="chip" data-category="drinks" type="button">Drinks</button>
+      </div>
+      <label class="search" for="menuSearch">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="M11.5 11.5L15 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span class="sr-only">Search menu</span>
+        <input type="search" id="menuSearch" placeholder="Search dishes, e.g. lamb, fig…" autocomplete="off">
+      </label>
+    </div>
+
+    <p class="menu-empty" id="menuEmpty" hidden>Nothing matches that search. Try a different dish or clear the filter.</p>
+
+    <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking-section" id="booking" aria-label="Table reservation">
+    <div class="section-head">
+      <p class="eyebrow">Reserve a table</p>
+      <h2>Choose your seat in the room</h2>
+      <p class="section-lede">Set your date, time and party size, then tap an open table on the floor plan. Booked and held tables are marked.</p>
+    </div>
+
+    <div class="booking-layout">
+
+      <form class="booking-form" id="bookingForm" novalidate action="javascript:void(0);" onsubmit="return false;">
+
+        <fieldset class="form-grid">
+          <legend class="sr-only">Reservation details</legend>
+
+          <div class="field">
+            <label for="resName">Full name</label>
+            <input type="text" id="resName" name="resName" required minlength="2" autocomplete="name">
+            <p class="field-error" data-error-for="resName"></p>
+          </div>
+
+          <div class="field">
+            <label for="resEmail">Email</label>
+            <input type="email" id="resEmail" name="resEmail" required autocomplete="email">
+            <p class="field-error" data-error-for="resEmail"></p>
+          </div>
+
+          <div class="field">
+            <label for="resPhone">Phone</label>
+            <input type="tel" id="resPhone" name="resPhone" required pattern="^[0-9+\-\s]{7,15}$" placeholder="e.g. 9876543210" autocomplete="tel">
+            <p class="field-error" data-error-for="resPhone"></p>
+          </div>
+
+          <div class="field">
+            <label for="resGuests">Guests</label>
+            <input type="number" id="resGuests" name="resGuests" required min="1" max="8" value="2">
+            <p class="field-error" data-error-for="resGuests"></p>
+          </div>
+
+          <div class="field">
+            <label for="resDate">Date</label>
+            <input type="date" id="resDate" name="resDate" required>
+            <p class="field-error" data-error-for="resDate"></p>
+          </div>
+
+          <div class="field">
+            <label for="resTime">Service</label>
+            <select id="resTime" name="resTime" required>
+              <option value="">Select a time</option>
+              <optgroup label="Lunch">
+                <option value="12:00">12:00 PM</option>
+                <option value="12:30">12:30 PM</option>
+                <option value="13:00">1:00 PM</option>
+                <option value="13:30">1:30 PM</option>
+              </optgroup>
+              <optgroup label="Dinner">
+                <option value="19:00">7:00 PM</option>
+                <option value="19:30">7:30 PM</option>
+                <option value="20:00">8:00 PM</option>
+                <option value="20:30">8:30 PM</option>
+                <option value="21:00">9:00 PM</option>
+              </optgroup>
+            </select>
+            <p class="field-error" data-error-for="resTime"></p>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="resNotes">Notes <span class="optional">(optional)</span></label>
+          <textarea id="resNotes" name="resNotes" rows="2" placeholder="Allergies, occasion, high chair…" maxlength="200"></textarea>
+        </div>
+
+        <div class="selected-table" id="selectedTableInfo" aria-live="polite">
+          <span class="selected-table__dot" aria-hidden="true"></span>
+          <span id="selectedTableText">No table selected yet — pick one from the floor plan.</span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary" id="bookingSubmit">Confirm reservation</button>
+          <p class="form-note">We'll hold your table for 15 minutes past the booked time.</p>
+        </div>
+      </form>
+
+      <div class="floorplan-wrap">
+        <div class="floorplan-head">
+          <h3>The dining room</h3>
+          <ul class="legend">
+            <li><span class="dot dot--open"></span> Open</li>
+            <li><span class="dot dot--selected"></span> Selected</li>
+            <li><span class="dot dot--booked"></span> Booked</li>
+          </ul>
+        </div>
+        <div id="floorplan" class="floorplan" role="group" aria-label="Restaurant floor plan, select a table"></div>
+        <p class="floorplan-hint">Tables resize to your party automatically — pick a date, time and guest count first.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- YOUR DETAILS (localStorage) -->
+  <section class="remember-section" id="remember" aria-label="Saved details">
+    <div class="section-head">
+      <p class="eyebrow">Saved on this device</p>
+      <h2>We remember you next time</h2>
+      <p class="section-lede">Your name, email and phone are saved to this browser after a booking, so the form fills itself in next visit. Nothing leaves your device.</p>
+    </div>
+
+    <div class="remember-card" id="rememberCard">
+      <div class="remember-card__info">
+        <span class="remember-card__dot" id="rememberDot" aria-hidden="true"></span>
+        <p id="rememberStatus">No details saved on this device yet.</p>
+      </div>
+      <button class="btn btn--ghost" id="forgetMeBtn" type="button" hidden>Forget my details</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- CART -->
+<aside class="cart" id="cartDrawer" aria-label="Your order" aria-hidden="true">
+  <div class="cart__head">
+    <h2>Your order</h2>
+    <button class="cart__close" id="cartClose" aria-label="Close order panel">&times;</button>
+  </div>
+  <div class="cart__body" id="cartBody">
+    <p class="cart__empty" id="cartEmptyMsg">Your order is empty. Add a dish from the menu to start a pre-order.</p>
+  </div>
+  <div class="cart__footer">
+    <div class="cart__total-row">
+      <span>Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="btn btn--primary btn--block" id="cartCheckout" disabled>Attach to reservation</button>
+  </div>
+</aside>
+<div class="cart__scrim" id="cartScrim" hidden></div>
+<button class="cart-fab" id="cartFab" type="button" aria-haspopup="true" aria-controls="cartDrawer">
+  <span id="cart-section"></span>
+  Order
+  <span class="cart-pill" id="fabCartCount">0</span>
+</button>
+
+<!-- CONFIRMATION MODAL -->
+<div class="modal" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal__panel">
+    <button class="modal__close" id="modalClose" aria-label="Close">&times;</button>
+    <p class="eyebrow">Reservation confirmed</p>
+    <h2 id="confirmTitle">See you by the fire.</h2>
+    <dl class="modal__details" id="confirmDetails"></dl>
+    <label class="notify-row">
+      <input type="checkbox" id="notifyMe">
+      Notify me here when our team confirms by phone
+    </label>
+    <button class="btn btn--primary btn--block" id="modalDone">Done</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <p class="nav__brand nav__brand--footer">Ember <em>&amp;</em> Vine</p>
+      <p>Wood-fired plates, poured by hand. Three rooms across the city, one kitchen philosophy.</p>
+    </div>
+    <div>
+      <h3>Hours</h3>
+      <p>Lunch — 12:00 PM to 2:00 PM<br>Dinner — 7:00 PM to 10:30 PM<br>Closed Mondays</p>
+    </div>
+    <div>
+      <h3>Built for</h3>
+      <p>MCA413-1 · Full Stack Development<br>CIA-IB Prototype Submission</p>
+    </div>
+  </div>
+  <p class="footer-fine">&copy; 2026 Ember &amp; Vine. Prototype for academic submission — not a working business.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
